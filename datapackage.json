@@ -1,0 +1,323 @@
+{
+  "name": "us-federal-judges",
+  "title": "US Federal Judges since 1789",
+  "description": "Women were 1% of new federal judges in the 1960s and half in the 2020s: 64% of Joe Biden's appointees were women, against 8% of Ronald Reagan's. Every Article III federal judge appointed since 1789, 4,098 judges and 4,800 appointments, with court, appointing president, Senate votes, dates and how service ended, from the Federal Judicial Center. Updated weekly.",
+  "licenses": [
+    {
+      "name": "US-PD",
+      "path": "https://www.usa.gov/government-works",
+      "title": "Public domain: a work of the US federal government (Federal Judicial Center); no licence is stated"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Federal Judicial Center, Biographical Directory of Article III Federal Judges, 1789-present (judges.csv)",
+      "path": "https://www.fjc.gov/sites/default/files/history/judges.csv"
+    },
+    {
+      "title": "Biographical Directory of Article III Federal Judges",
+      "path": "https://www.fjc.gov/history/judges"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "judges",
+      "path": "data/judges.csv",
+      "title": "Every Article III federal judge since 1789, one row per judge",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "judge_id"
+        ],
+        "fields": [
+          {
+            "name": "judge_id",
+            "type": "integer",
+            "description": "Federal Judicial Center judge identifier (jid)."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Judge's name."
+          },
+          {
+            "name": "birth_year",
+            "type": "integer",
+            "description": "Year of birth."
+          },
+          {
+            "name": "birth_year_circa",
+            "type": "string",
+            "description": "yes if the FJC gives the birth year as approximate (\"ca.\")."
+          },
+          {
+            "name": "death_year",
+            "type": "integer",
+            "description": "Year of death; blank if living."
+          },
+          {
+            "name": "death_year_circa",
+            "type": "string",
+            "description": "yes if the FJC gives the death year as approximate."
+          },
+          {
+            "name": "gender",
+            "type": "string",
+            "description": "Gender, as recorded by the FJC."
+          },
+          {
+            "name": "race_or_ethnicity",
+            "type": "string",
+            "description": "Race or ethnicity, as recorded by the FJC."
+          },
+          {
+            "name": "birth_state",
+            "type": "string",
+            "description": "State of birth (two-letter code), where in the US."
+          },
+          {
+            "name": "appointments",
+            "type": "integer",
+            "description": "Number of Article III appointments (e.g. district then appeals court)."
+          },
+          {
+            "name": "first_commission_date",
+            "type": "date",
+            "description": "Date of the judge's first commission."
+          }
+        ]
+      }
+    },
+    {
+      "name": "appointments",
+      "path": "data/appointments.csv",
+      "title": "Every Article III federal judicial appointment since 1789",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "judge_id",
+          "sequence"
+        ],
+        "fields": [
+          {
+            "name": "judge_id",
+            "type": "integer",
+            "description": "Federal Judicial Center judge identifier (jid)."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Judge's name."
+          },
+          {
+            "name": "sequence",
+            "type": "integer",
+            "description": "Order of this appointment among the judge's appointments."
+          },
+          {
+            "name": "court_type",
+            "type": "string",
+            "description": "Type of court (U.S. District Court, U.S. Court of Appeals, Supreme Court, historical circuit courts, or Other: the Court of International Trade and its predecessors and other Article III courts)."
+          },
+          {
+            "name": "court",
+            "type": "string",
+            "description": "Court name."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Appointment title (Judge, Chief Justice, Associate Justice)."
+          },
+          {
+            "name": "appointing_president",
+            "type": "string",
+            "description": "President who appointed the judge (\"None (reassignment)\" for judges moved between courts by statute)."
+          },
+          {
+            "name": "president_party",
+            "type": "string",
+            "description": "Party of the appointing president (blank for George Washington)."
+          },
+          {
+            "name": "reappointing_president",
+            "type": "string",
+            "description": "President who reappointed the judge, for recess appointees later confirmed."
+          },
+          {
+            "name": "aba_rating",
+            "type": "string",
+            "description": "American Bar Association rating, where given (from the 1950s)."
+          },
+          {
+            "name": "seat_id",
+            "type": "string",
+            "description": "Federal Judicial Center seat identifier."
+          },
+          {
+            "name": "recess_appointment_date",
+            "type": "date",
+            "description": "Date of a recess appointment, if any."
+          },
+          {
+            "name": "nomination_date",
+            "type": "date",
+            "description": "Date the nomination was received by the Senate."
+          },
+          {
+            "name": "hearing_date",
+            "type": "date",
+            "description": "Date of the Senate Judiciary Committee hearing."
+          },
+          {
+            "name": "senate_vote_type",
+            "type": "string",
+            "description": "How the Senate confirmed (Voice or Roll Call)."
+          },
+          {
+            "name": "ayes_nays",
+            "type": "string",
+            "description": "Roll-call vote, ayes/nays."
+          },
+          {
+            "name": "confirmation_date",
+            "type": "date",
+            "description": "Date the Senate confirmed."
+          },
+          {
+            "name": "commission_date",
+            "type": "date",
+            "description": "Date the judge received the commission (the start of service)."
+          },
+          {
+            "name": "senior_status_date",
+            "type": "date",
+            "description": "Date the judge took senior status, if any."
+          },
+          {
+            "name": "termination",
+            "type": "string",
+            "description": "How service on this court ended, as the FJC records it (Death, Retirement, Resignation, Appointment to Another Judicial Position, Reassignment, Abolition of Court, Recess Appointment-Not Confirmed, Impeachment & Conviction); blank if still serving there (including in senior status)."
+          },
+          {
+            "name": "termination_date",
+            "type": "date",
+            "description": "Date service on this court ended."
+          },
+          {
+            "name": "gender",
+            "type": "string",
+            "description": "Judge's gender, as recorded by the FJC."
+          },
+          {
+            "name": "race_or_ethnicity",
+            "type": "string",
+            "description": "Judge's race or ethnicity, as recorded by the FJC."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "women",
+      "title": "64% of Biden's judges were women, against 8% of Reagan's",
+      "description": "Share of each president's Article III judicial appointments that went to women, Lyndon Johnson to Donald Trump (both terms combined), per cent (Federal Judicial Center).",
+      "resources": [
+        "appointments"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": "indexof(['Lyndon B. Johnson','Richard M. Nixon','Gerald Ford','Jimmy Carter','Ronald Reagan','George H.W. Bush','William J. Clinton','George W. Bush','Barack Obama','Donald J. Trump','Joseph R. Biden'], datum.appointing_president) >= 0"
+          },
+          {
+            "calculate": "datum.gender == 'Female' ? 1 : 0",
+            "as": "w"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "mean",
+                "field": "w",
+                "as": "share"
+              },
+              {
+                "op": "count",
+                "as": "n"
+              }
+            ],
+            "groupby": [
+              "appointing_president"
+            ]
+          },
+          {
+            "calculate": "datum.share * 100",
+            "as": "pct"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
+        "encoding": {
+          "x": {
+            "field": "appointing_president",
+            "type": "nominal",
+            "sort": [
+              "Lyndon B. Johnson",
+              "Richard M. Nixon",
+              "Gerald Ford",
+              "Jimmy Carter",
+              "Ronald Reagan",
+              "George H.W. Bush",
+              "William J. Clinton",
+              "George W. Bush",
+              "Barack Obama",
+              "Donald J. Trump",
+              "Joseph R. Biden"
+            ],
+            "axis": {
+              "title": null,
+              "labelAngle": -35
+            }
+          },
+          "y": {
+            "field": "pct",
+            "type": "quantitative",
+            "axis": {
+              "title": "Appointments to women (%)"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "appointing_president",
+              "title": "President"
+            },
+            {
+              "field": "pct",
+              "type": "quantitative",
+              "format": ".0f",
+              "title": "% women"
+            },
+            {
+              "field": "n",
+              "title": "Appointments"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
